@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HalfStyle Konfiguration</title>
+  <title>HalfStyle Configuration</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,7 +21,6 @@
     .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #fff; }
     .header p  { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
 
-    /* ── Preview watch ── */
     .preview-wrap {
       display: flex; justify-content: center;
       padding: 20px 0 10px;
@@ -57,7 +57,6 @@
     .w-div-h { position:absolute; left:0; right:0; top:50%; height:1px; }
     .w-div-v { position:absolute; top:0; bottom:0; left:50%; width:1px; }
 
-    /* ── Sections ── */
     .section {
       margin: 14px 12px 0;
       background: #16213e;
@@ -79,7 +78,6 @@
     .row:last-child { border-bottom: none; }
     .row label { flex: 1; font-size: 14px; color: #ddd; }
 
-    /* Color picker row */
     .color-grid {
       display: flex; flex-wrap: wrap; gap: 6px;
       padding: 10px 14px 12px;
@@ -92,7 +90,6 @@
     .swatch.active { border-color: #fff; transform: scale(1.15); }
     .swatch.light  { border-color: #555; }
 
-    /* Font buttons */
     .font-grid { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
     .font-btn {
       display: flex; align-items: center; gap: 12px;
@@ -106,7 +103,6 @@
     .font-name { font-size: 13px; font-weight: 600; display: block; }
     .font-desc { font-size: 11px; color: #888; display: block; }
 
-    /* Preset row */
     .preset-grid { padding: 10px 14px 12px; display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-swatch {
       width: 36px; height: 32px; border-radius: 6px;
@@ -117,7 +113,6 @@
     .preset-top { flex: 1; }
     .preset-bot { height: 11px; }
 
-    /* Select */
     select {
       background: #0d1b3e; color: #eee;
       border: 1px solid #2a3a5a; border-radius: 6px;
@@ -125,7 +120,6 @@
       min-width: 130px;
     }
 
-    /* Save button */
     .save-btn {
       display: block; width: calc(100% - 24px);
       margin: 16px 12px 0; padding: 14px;
@@ -141,10 +135,9 @@
 
 <div class="header">
   <h1>HALFSTYLE</h1>
-  <p>Watchface Konfiguration</p>
+  <p>Watchface Configuration</p>
 </div>
 
-<!-- Live preview -->
 <div class="preview-wrap">
   <div class="watch" id="watchPreview">
     <div class="w-top" id="pTop">
@@ -163,51 +156,51 @@
 
 <!-- Presets -->
 <div class="section">
-  <div class="section-title">Farbpresets</div>
+  <div class="section-title">Color Presets</div>
   <div class="preset-grid" id="presetGrid"></div>
 </div>
 
 <!-- Top colors -->
 <div class="section">
-  <div class="section-title">Obere Hälfte — Farben</div>
-  <div class="row"><label>Hintergrund</label></div>
+  <div class="section-title">Top Half — Colors</div>
+  <div class="row"><label>Background</label></div>
   <div class="color-grid" id="cBgTop"></div>
-  <div class="row"><label>Schriftfarbe</label></div>
+  <div class="row"><label>Text Color</label></div>
   <div class="color-grid" id="cFgTop"></div>
 </div>
 
 <!-- Bottom colors -->
 <div class="section">
-  <div class="section-title">Untere Hälfte — Farben</div>
-  <div class="row"><label>Hintergrund</label></div>
+  <div class="section-title">Bottom Half — Colors</div>
+  <div class="row"><label>Background</label></div>
   <div class="color-grid" id="cBgBot"></div>
-  <div class="row"><label>Icon / Akzentfarbe</label></div>
+  <div class="row"><label>Icon / Accent Color</label></div>
   <div class="color-grid" id="cAccent"></div>
-  <div class="row"><label>Werte (Zahlen)</label></div>
+  <div class="row"><label>Values (Numbers)</label></div>
   <div class="color-grid" id="cFgBot"></div>
-  <div class="row"><label>Trennlinien</label></div>
+  <div class="row"><label>Divider Lines</label></div>
   <div class="color-grid" id="cDiv"></div>
 </div>
 
 <!-- Font -->
 <div class="section">
-  <div class="section-title">Schriftart</div>
+  <div class="section-title">Font</div>
   <div class="font-grid" id="fontGrid">
     <button class="font-btn" data-font="0">
       <span class="font-sample" style="font-family:sans-serif">10:08</span>
-      <div class="font-info"><span class="font-name">Teko</span><span class="font-desc">Extrem schmal, maximale Grösse</span></div>
+      <div class="font-info"><span class="font-name">Teko</span><span class="font-desc">Very narrow, maximum size</span></div>
     </button>
     <button class="font-btn" data-font="1">
       <span class="font-sample" style="font-family:sans-serif;letter-spacing:-1px">10:08</span>
-      <div class="font-info"><span class="font-name">Rajdhani</span><span class="font-desc">Futuristisch, sehr einzigartig</span></div>
+      <div class="font-info"><span class="font-name">Rajdhani</span><span class="font-desc">Futuristic, very unique look</span></div>
     </button>
     <button class="font-btn" data-font="2">
       <span class="font-sample" style="font-family:sans-serif;font-weight:900">10:08</span>
-      <div class="font-info"><span class="font-name">Bebas Neue</span><span class="font-desc">Sporttafel-Ästhetik</span></div>
+      <div class="font-info"><span class="font-name">Bebas Neue</span><span class="font-desc">Scoreboard aesthetic</span></div>
     </button>
     <button class="font-btn" data-font="3">
       <span class="font-sample" style="font-family:monospace;font-size:20px;letter-spacing:2px">10:08</span>
-      <div class="font-info"><span class="font-name">LECO Mono</span><span class="font-desc">Retro-Terminal (Pebble-Built-in)</span></div>
+      <div class="font-info"><span class="font-name">LECO Mono</span><span class="font-desc">Retro terminal (Pebble built-in)</span></div>
     </button>
   </div>
 </div>
@@ -216,28 +209,28 @@
 <div class="section">
   <div class="section-title">Widgets</div>
   <div class="row">
-    <label>Oben links</label>
+    <label>Top left</label>
     <select id="slot0"></select>
   </div>
   <div class="row">
-    <label>Oben rechts</label>
+    <label>Top right</label>
     <select id="slot1"></select>
   </div>
   <div class="row">
-    <label>Unten links</label>
+    <label>Bottom left</label>
     <select id="slot2"></select>
   </div>
   <div class="row">
-    <label>Unten rechts</label>
+    <label>Bottom right</label>
     <select id="slot3"></select>
   </div>
 </div>
 
 <!-- Timezone -->
 <div class="section">
-  <div class="section-title">Zweite Zeitzone (für TZ-Widget)</div>
+  <div class="section-title">Second Timezone (for TZ widget)</div>
   <div class="row">
-    <label>UTC-Offset (Stunden)</label>
+    <label>UTC Offset (hours)</label>
     <select id="tzOffset">
       <option value="-720">UTC-12</option>
       <option value="-660">UTC-11</option>
@@ -254,14 +247,14 @@
       <option value="0" selected>UTC+0 (London)</option>
       <option value="60">UTC+1 (Paris, Berlin)</option>
       <option value="120">UTC+2 (Helsinki)</option>
-      <option value="180">UTC+3 (Moskau)</option>
+      <option value="180">UTC+3 (Moscow)</option>
       <option value="240">UTC+4 (Dubai)</option>
       <option value="300">UTC+5</option>
       <option value="330">UTC+5:30 (Mumbai)</option>
       <option value="360">UTC+6</option>
       <option value="420">UTC+7 (Bangkok)</option>
-      <option value="480">UTC+8 (Peking)</option>
-      <option value="540">UTC+9 (Tokio)</option>
+      <option value="480">UTC+8 (Beijing)</option>
+      <option value="540">UTC+9 (Tokyo)</option>
       <option value="600">UTC+10 (Sydney)</option>
       <option value="660">UTC+11</option>
       <option value="720">UTC+12</option>
@@ -269,7 +262,7 @@
   </div>
 </div>
 
-<button class="save-btn" id="saveBtn">Speichern &amp; Schliessen</button>
+<button class="save-btn" id="saveBtn">Save &amp; Close</button>
 
 <script>
 var PEBBLE_COLORS = [
@@ -297,9 +290,9 @@ var PRESETS = [
 ];
 
 var WIDGET_OPTS = [
-  {v:0,l:'Schritte'},{v:1,l:'Akku'},{v:2,l:'Datum'},
-  {v:3,l:'Wetter'},{v:4,l:'2. Zeitzone'},{v:5,l:'Schlaf'},
-  {v:6,l:'Sekunden'},{v:7,l:'Kalenderwoche'}
+  {v:0,l:'Steps'},{v:1,l:'Battery'},{v:2,l:'Date'},
+  {v:3,l:'Weather'},{v:4,l:'2nd Timezone'},{v:5,l:'Sleep'},
+  {v:6,l:'Seconds'},{v:7,l:'Week Number'}
 ];
 
 var WIDGET_ICONS = {
@@ -313,9 +306,8 @@ var WIDGET_ICONS = {
   7: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>',
 };
 
-var WIDGET_VALUES = {0:"6'240",1:'73%',2:'Sa 7.Jun',3:'18°C',4:'04:08',5:'7h12',6:':42',7:'KW23'};
+var WIDGET_VALUES = {0:"6'240",1:'73%',2:'Sat 7 Jun',3:'18°C',4:'04:08',5:'7h12',6:':42',7:'W23'};
 
-// Config state
 var cfg = {
   bgT:'#aa4400', fgT:'#ffcc00', bgB:'#220a00',
   acc:'#ffcc00', fgB:'#ffcc00', div:'#553300',
@@ -332,14 +324,11 @@ function luma(hex) {
   var c = hexToRgb(hex);
   return c[0]*0.299 + c[1]*0.587 + c[2]*0.114;
 }
-
-// Convert hex to 32-bit ARGB int for Pebble
 function hexToArgb(hex) {
   hex = hex.replace('#','');
   var r = parseInt(hex.slice(0,2),16);
   var g = parseInt(hex.slice(2,4),16);
   var b = parseInt(hex.slice(4,6),16);
-  // Pebble uses 2-bit per channel: 0b11RRGGBB
   var r2 = Math.round(r / 85) & 3;
   var g2 = Math.round(g / 85) & 3;
   var b2 = Math.round(b / 85) & 3;
@@ -347,14 +336,12 @@ function hexToArgb(hex) {
          (r2 << 6)   | (g2 << 4)   | (b2 << 2);
 }
 
-// ── Preview update ──
 function updatePreview() {
   document.getElementById('pTop').style.background = cfg.bgT;
   document.getElementById('pTime').style.color = cfg.fgT;
   document.getElementById('pBot').style.background = cfg.bgB;
   document.getElementById('pdH').style.background = cfg.div;
   document.getElementById('pdV').style.background = cfg.div;
-
   for (var i = 0; i < 4; i++) {
     var sl = document.getElementById('ps'+i);
     var wtype = cfg.slots[i];
@@ -366,7 +353,6 @@ function updatePreview() {
   }
 }
 
-// ── Build color pickers ──
 function buildColorPicker(containerId, stateKey) {
   var c = document.getElementById(containerId);
   PEBBLE_COLORS.forEach(function(col) {
@@ -391,7 +377,6 @@ function buildColorPicker(containerId, stateKey) {
   buildColorPicker(id, key);
 });
 
-// ── Presets ──
 var presetGrid = document.getElementById('presetGrid');
 PRESETS.forEach(function(p, idx) {
   var el = document.createElement('div');
@@ -403,7 +388,6 @@ PRESETS.forEach(function(p, idx) {
     el.classList.add('active');
     cfg.bgT=p.bgT; cfg.fgT=p.fgT; cfg.bgB=p.bgB;
     cfg.acc=p.acc; cfg.fgB=p.fgB; cfg.div=p.div;
-    // sync swatch active states
     ['cBgTop','cFgTop','cBgBot','cAccent','cFgBot','cDiv'].forEach(function(id) {
       var key = {cBgTop:'bgT',cFgTop:'fgT',cBgBot:'bgB',cAccent:'acc',cFgBot:'fgB',cDiv:'div'}[id];
       document.querySelectorAll('#'+id+' .swatch').forEach(function(s){
@@ -415,7 +399,6 @@ PRESETS.forEach(function(p, idx) {
   presetGrid.appendChild(el);
 });
 
-// ── Font buttons ──
 document.querySelectorAll('.font-btn').forEach(function(btn) {
   var f = parseInt(btn.dataset.font);
   if (f === cfg.font) btn.classList.add('active');
@@ -426,7 +409,6 @@ document.querySelectorAll('.font-btn').forEach(function(btn) {
   });
 });
 
-// ── Widget selects ──
 for (var i = 0; i < 4; i++) {
   (function(idx) {
     var sel = document.getElementById('slot'+idx);
@@ -443,7 +425,6 @@ for (var i = 0; i < 4; i++) {
   })(i);
 }
 
-// ── Save ──
 document.getElementById('saveBtn').addEventListener('click', function() {
   var settings = {
     KEY_BG_TOP:    hexToArgb(cfg.bgT),
