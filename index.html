@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HalfStyle Konfiguration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 0 0 40px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0055bb, #003399);
+      padding: 20px 16px 16px;
+      text-align: center;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #fff; }
+    .header p  { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* ── Preview watch ── */
+    .preview-wrap {
+      display: flex; justify-content: center;
+      padding: 20px 0 10px;
+    }
+    .watch {
+      width: 144px; height: 168px;
+      border-radius: 20px;
+      border: 2.5px solid #555;
+      overflow: hidden;
+      position: relative;
+    }
+    .watch.round { border-radius: 50%; width: 150px; height: 150px; }
+    .w-top {
+      height: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .w-time {
+      font-size: 52px; font-weight: 700;
+      letter-spacing: -1px; line-height: 1;
+    }
+    .w-bot {
+      height: 50%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      position: relative;
+    }
+    .w-slot {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; gap: 2px;
+    }
+    .w-slot svg { width: 16px; height: 16px; }
+    .w-div-h { position:absolute; left:0; right:0; top:50%; height:1px; }
+    .w-div-v { position:absolute; top:0; bottom:0; left:50%; width:1px; }
+
+    /* ── Sections ── */
+    .section {
+      margin: 14px 12px 0;
+      background: #16213e;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .section-title {
+      padding: 10px 14px 8px;
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: #aaa;
+      border-bottom: 1px solid #222;
+    }
+    .row {
+      padding: 10px 14px;
+      display: flex; align-items: center;
+      border-bottom: 1px solid #1e2a44;
+    }
+    .row:last-child { border-bottom: none; }
+    .row label { flex: 1; font-size: 14px; color: #ddd; }
+
+    /* Color picker row */
+    .color-grid {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 14px 12px;
+    }
+    .swatch {
+      width: 28px; height: 28px; border-radius: 50%;
+      cursor: pointer; border: 2.5px solid transparent;
+      transition: border-color .15s, transform .1s;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.15); }
+    .swatch.light  { border-color: #555; }
+
+    /* Font buttons */
+    .font-grid { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .font-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 10px; border-radius: 8px;
+      border: 1px solid #2a3a5a;
+      background: transparent; cursor: pointer; color: #eee;
+    }
+    .font-btn.active { border-color: #4da6ff; background: rgba(77,166,255,.12); }
+    .font-sample { font-size: 24px; font-weight: 700; min-width: 72px; line-height: 1; }
+    .font-info { text-align: left; }
+    .font-name { font-size: 13px; font-weight: 600; display: block; }
+    .font-desc { font-size: 11px; color: #888; display: block; }
+
+    /* Preset row */
+    .preset-grid { padding: 10px 14px 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-swatch {
+      width: 36px; height: 32px; border-radius: 6px;
+      cursor: pointer; border: 2px solid transparent;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .preset-swatch.active { border-color: #fff; }
+    .preset-top { flex: 1; }
+    .preset-bot { height: 11px; }
+
+    /* Select */
+    select {
+      background: #0d1b3e; color: #eee;
+      border: 1px solid #2a3a5a; border-radius: 6px;
+      padding: 5px 8px; font-size: 13px; outline: none;
+      min-width: 130px;
+    }
+
+    /* Save button */
+    .save-btn {
+      display: block; width: calc(100% - 24px);
+      margin: 16px 12px 0; padding: 14px;
+      background: #0055ff; color: #fff;
+      font-size: 16px; font-weight: 700;
+      border: none; border-radius: 10px; cursor: pointer;
+      letter-spacing: .5px;
+    }
+    .save-btn:active { background: #003dbb; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>HALFSTYLE</h1>
+  <p>Watchface Konfiguration</p>
+</div>
+
+<!-- Live preview -->
+<div class="preview-wrap">
+  <div class="watch" id="watchPreview">
+    <div class="w-top" id="pTop">
+      <span class="w-time" id="pTime">10:08</span>
+    </div>
+    <div class="w-bot" id="pBot">
+      <div class="w-slot" id="ps0"></div>
+      <div class="w-slot" id="ps1"></div>
+      <div class="w-slot" id="ps2"></div>
+      <div class="w-slot" id="ps3"></div>
+      <div class="w-div-h" id="pdH"></div>
+      <div class="w-div-v" id="pdV"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Presets -->
+<div class="section">
+  <div class="section-title">Farbpresets</div>
+  <div class="preset-grid" id="presetGrid"></div>
+</div>
+
+<!-- Top colors -->
+<div class="section">
+  <div class="section-title">Obere Hälfte — Farben</div>
+  <div class="row"><label>Hintergrund</label></div>
+  <div class="color-grid" id="cBgTop"></div>
+  <div class="row"><label>Schriftfarbe</label></div>
+  <div class="color-grid" id="cFgTop"></div>
+</div>
+
+<!-- Bottom colors -->
+<div class="section">
+  <div class="section-title">Untere Hälfte — Farben</div>
+  <div class="row"><label>Hintergrund</label></div>
+  <div class="color-grid" id="cBgBot"></div>
+  <div class="row"><label>Icon / Akzentfarbe</label></div>
+  <div class="color-grid" id="cAccent"></div>
+  <div class="row"><label>Werte (Zahlen)</label></div>
+  <div class="color-grid" id="cFgBot"></div>
+  <div class="row"><label>Trennlinien</label></div>
+  <div class="color-grid" id="cDiv"></div>
+</div>
+
+<!-- Font -->
+<div class="section">
+  <div class="section-title">Schriftart</div>
+  <div class="font-grid" id="fontGrid">
+    <button class="font-btn" data-font="0">
+      <span class="font-sample" style="font-family:sans-serif">10:08</span>
+      <div class="font-info"><span class="font-name">Teko</span><span class="font-desc">Extrem schmal, maximale Grösse</span></div>
+    </button>
+    <button class="font-btn" data-font="1">
+      <span class="font-sample" style="font-family:sans-serif;letter-spacing:-1px">10:08</span>
+      <div class="font-info"><span class="font-name">Rajdhani</span><span class="font-desc">Futuristisch, sehr einzigartig</span></div>
+    </button>
+    <button class="font-btn" data-font="2">
+      <span class="font-sample" style="font-family:sans-serif;font-weight:900">10:08</span>
+      <div class="font-info"><span class="font-name">Bebas Neue</span><span class="font-desc">Sporttafel-Ästhetik</span></div>
+    </button>
+    <button class="font-btn" data-font="3">
+      <span class="font-sample" style="font-family:monospace;font-size:20px;letter-spacing:2px">10:08</span>
+      <div class="font-info"><span class="font-name">LECO Mono</span><span class="font-desc">Retro-Terminal (Pebble-Built-in)</span></div>
+    </button>
+  </div>
+</div>
+
+<!-- Widgets -->
+<div class="section">
+  <div class="section-title">Widgets</div>
+  <div class="row">
+    <label>Oben links</label>
+    <select id="slot0"></select>
+  </div>
+  <div class="row">
+    <label>Oben rechts</label>
+    <select id="slot1"></select>
+  </div>
+  <div class="row">
+    <label>Unten links</label>
+    <select id="slot2"></select>
+  </div>
+  <div class="row">
+    <label>Unten rechts</label>
+    <select id="slot3"></select>
+  </div>
+</div>
+
+<!-- Timezone -->
+<div class="section">
+  <div class="section-title">Zweite Zeitzone (für TZ-Widget)</div>
+  <div class="row">
+    <label>UTC-Offset (Stunden)</label>
+    <select id="tzOffset">
+      <option value="-720">UTC-12</option>
+      <option value="-660">UTC-11</option>
+      <option value="-600">UTC-10</option>
+      <option value="-540">UTC-9</option>
+      <option value="-480">UTC-8 (LA)</option>
+      <option value="-420">UTC-7 (Denver)</option>
+      <option value="-360">UTC-6 (Chicago)</option>
+      <option value="-300">UTC-5 (New York)</option>
+      <option value="-240">UTC-4</option>
+      <option value="-180">UTC-3 (São Paulo)</option>
+      <option value="-120">UTC-2</option>
+      <option value="-60">UTC-1</option>
+      <option value="0" selected>UTC+0 (London)</option>
+      <option value="60">UTC+1 (Paris, Berlin)</option>
+      <option value="120">UTC+2 (Helsinki)</option>
+      <option value="180">UTC+3 (Moskau)</option>
+      <option value="240">UTC+4 (Dubai)</option>
+      <option value="300">UTC+5</option>
+      <option value="330">UTC+5:30 (Mumbai)</option>
+      <option value="360">UTC+6</option>
+      <option value="420">UTC+7 (Bangkok)</option>
+      <option value="480">UTC+8 (Peking)</option>
+      <option value="540">UTC+9 (Tokio)</option>
+      <option value="600">UTC+10 (Sydney)</option>
+      <option value="660">UTC+11</option>
+      <option value="720">UTC+12</option>
+    </select>
+  </div>
+</div>
+
+<button class="save-btn" id="saveBtn">Speichern &amp; Schliessen</button>
+
+<script>
+var PEBBLE_COLORS = [
+  '#ffffff','#ffaaaa','#ff5555','#ff0000','#ff5500','#aa2200','#aa0000',
+  '#ffff55','#ffaa00','#aa5500','#aaff55','#55ff00','#00aa00','#005500',
+  '#55ffaa','#00ff55','#00aa55','#005522','#55ffff','#00ffff','#00aaaa',
+  '#004444','#55aaff','#0055ff','#0000ff','#0000aa','#aa55ff','#5500ff',
+  '#550055','#ff55ff','#ff00ff','#aa00aa','#ffaaff','#ff55aa','#aa0055',
+  '#aaaaaa','#555555','#222222','#000000'
+];
+
+var PRESETS = [
+  {n:'Orange',   bgT:'#aa4400',fgT:'#ffcc00',bgB:'#220a00',acc:'#ffcc00',fgB:'#ffcc00',div:'#553300'},
+  {n:'Cobalt',   bgT:'#0044aa',fgT:'#ffffff',bgB:'#00113a',acc:'#88ccff',fgB:'#ffffff',div:'#002266'},
+  {n:'Scarlet',  bgT:'#cc0022',fgT:'#ffffff',bgB:'#2a0008',acc:'#ff8899',fgB:'#ffffff',div:'#550010'},
+  {n:'Forest',   bgT:'#006622',fgT:'#ffffff',bgB:'#001a08',acc:'#77ee99',fgB:'#ffffff',div:'#003311'},
+  {n:'Violet',   bgT:'#6600aa',fgT:'#ffffff',bgB:'#16002a',acc:'#cc88ff',fgB:'#ffffff',div:'#330055'},
+  {n:'Slate',    bgT:'#334455',fgT:'#ffffff',bgB:'#0a1018',acc:'#aaccdd',fgB:'#ffffff',div:'#1a2a36'},
+  {n:'Crimson',  bgT:'#990033',fgT:'#ffddaa',bgB:'#1a0008',acc:'#ffddaa',fgB:'#ffddaa',div:'#440015'},
+  {n:'Teal',     bgT:'#007777',fgT:'#ffffff',bgB:'#001a1a',acc:'#55ffee',fgB:'#ffffff',div:'#003333'},
+  {n:'Midnight', bgT:'#111133',fgT:'#aaddff',bgB:'#060611',acc:'#aaddff',fgB:'#aaddff',div:'#111122'},
+  {n:'Gold',     bgT:'#886600',fgT:'#ffffff',bgB:'#1a1400',acc:'#ffdd44',fgB:'#ffffff',div:'#332a00'},
+  {n:'Rose',     bgT:'#aa2266',fgT:'#ffffff',bgB:'#22000e',acc:'#ffaad4',fgB:'#ffffff',div:'#440018'},
+  {n:'Ice',      bgT:'#aaccee',fgT:'#003355',bgB:'#d0e4f4',acc:'#003366',fgB:'#003355',div:'#99bbdd'},
+];
+
+var WIDGET_OPTS = [
+  {v:0,l:'Schritte'},{v:1,l:'Akku'},{v:2,l:'Datum'},
+  {v:3,l:'Wetter'},{v:4,l:'2. Zeitzone'},{v:5,l:'Schlaf'},
+  {v:6,l:'Sekunden'},{v:7,l:'Kalenderwoche'}
+];
+
+var WIDGET_ICONS = {
+  0: '<path d="M3 19c1.5-1 3-1.5 4.5-.5s3 2 5 1.5 3-1.5 4.5-1" stroke-linecap="round"/><path d="M6 15.5c.8-3 2-5 3.5-5.5 1-.4 2 .5 2.5 2s1 3.5 2.5 4.5" stroke-linecap="round"/>',
+  1: '<rect x="2" y="7" width="16" height="10" rx="2"/><line x1="20" y1="11" x2="20" y2="13" stroke-width="2"/>',
+  2: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="4" x2="8" y2="9"/><line x1="16" y1="4" x2="16" y2="9"/>',
+  3: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>',
+  4: '<circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/>',
+  5: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  6: '<circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 14.5 15"/>',
+  7: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>',
+};
+
+var WIDGET_VALUES = {0:"6'240",1:'73%',2:'Sa 7.Jun',3:'18°C',4:'04:08',5:'7h12',6:':42',7:'KW23'};
+
+// Config state
+var cfg = {
+  bgT:'#aa4400', fgT:'#ffcc00', bgB:'#220a00',
+  acc:'#ffcc00', fgB:'#ffcc00', div:'#553300',
+  font: 0,
+  slots: [0, 1, 2, 3],
+  tz: 0
+};
+
+function hexToRgb(hex) {
+  hex = hex.replace('#','');
+  return [parseInt(hex.slice(0,2),16), parseInt(hex.slice(2,4),16), parseInt(hex.slice(4,6),16)];
+}
+function luma(hex) {
+  var c = hexToRgb(hex);
+  return c[0]*0.299 + c[1]*0.587 + c[2]*0.114;
+}
+
+// Convert hex to 32-bit ARGB int for Pebble
+function hexToArgb(hex) {
+  hex = hex.replace('#','');
+  var r = parseInt(hex.slice(0,2),16);
+  var g = parseInt(hex.slice(2,4),16);
+  var b = parseInt(hex.slice(4,6),16);
+  // Pebble uses 2-bit per channel: 0b11RRGGBB
+  var r2 = Math.round(r / 85) & 3;
+  var g2 = Math.round(g / 85) & 3;
+  var b2 = Math.round(b / 85) & 3;
+  return (0xFF << 24) | (r2 << 22) | (g2 << 20) | (b2 << 18) |
+         (r2 << 6)   | (g2 << 4)   | (b2 << 2);
+}
+
+// ── Preview update ──
+function updatePreview() {
+  document.getElementById('pTop').style.background = cfg.bgT;
+  document.getElementById('pTime').style.color = cfg.fgT;
+  document.getElementById('pBot').style.background = cfg.bgB;
+  document.getElementById('pdH').style.background = cfg.div;
+  document.getElementById('pdV').style.background = cfg.div;
+
+  for (var i = 0; i < 4; i++) {
+    var sl = document.getElementById('ps'+i);
+    var wtype = cfg.slots[i];
+    var icon = WIDGET_ICONS[wtype] || '';
+    var val  = WIDGET_VALUES[wtype] || '';
+    sl.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="'+cfg.acc+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">'+icon+'</svg>'+
+      '<span style="color:'+cfg.fgB+';font-size:10px;font-weight:700">'+val+'</span>';
+  }
+}
+
+// ── Build color pickers ──
+function buildColorPicker(containerId, stateKey) {
+  var c = document.getElementById(containerId);
+  PEBBLE_COLORS.forEach(function(col) {
+    var sw = document.createElement('div');
+    sw.className = 'swatch' + (luma(col) > 180 ? ' light' : '');
+    sw.style.background = col;
+    sw.dataset.col = col;
+    if (cfg[stateKey] === col) sw.classList.add('active');
+    sw.addEventListener('click', function() {
+      document.querySelectorAll('#'+containerId+' .swatch').forEach(function(s){ s.classList.remove('active'); });
+      sw.classList.add('active');
+      cfg[stateKey] = col;
+      document.querySelectorAll('.preset-swatch').forEach(function(p){ p.classList.remove('active'); });
+      updatePreview();
+    });
+    c.appendChild(sw);
+  });
+}
+
+['cBgTop','cFgTop','cBgBot','cAccent','cFgBot','cDiv'].forEach(function(id) {
+  var key = {cBgTop:'bgT',cFgTop:'fgT',cBgBot:'bgB',cAccent:'acc',cFgBot:'fgB',cDiv:'div'}[id];
+  buildColorPicker(id, key);
+});
+
+// ── Presets ──
+var presetGrid = document.getElementById('presetGrid');
+PRESETS.forEach(function(p, idx) {
+  var el = document.createElement('div');
+  el.className = 'preset-swatch' + (idx===0 ? ' active' : '');
+  el.title = p.n;
+  el.innerHTML = '<div class="preset-top" style="background:'+p.bgT+'"></div><div class="preset-bot" style="background:'+p.bgB+'"></div>';
+  el.addEventListener('click', function() {
+    document.querySelectorAll('.preset-swatch').forEach(function(s){ s.classList.remove('active'); });
+    el.classList.add('active');
+    cfg.bgT=p.bgT; cfg.fgT=p.fgT; cfg.bgB=p.bgB;
+    cfg.acc=p.acc; cfg.fgB=p.fgB; cfg.div=p.div;
+    // sync swatch active states
+    ['cBgTop','cFgTop','cBgBot','cAccent','cFgBot','cDiv'].forEach(function(id) {
+      var key = {cBgTop:'bgT',cFgTop:'fgT',cBgBot:'bgB',cAccent:'acc',cFgBot:'fgB',cDiv:'div'}[id];
+      document.querySelectorAll('#'+id+' .swatch').forEach(function(s){
+        s.classList.toggle('active', s.dataset.col === cfg[key]);
+      });
+    });
+    updatePreview();
+  });
+  presetGrid.appendChild(el);
+});
+
+// ── Font buttons ──
+document.querySelectorAll('.font-btn').forEach(function(btn) {
+  var f = parseInt(btn.dataset.font);
+  if (f === cfg.font) btn.classList.add('active');
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.font-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    cfg.font = f;
+  });
+});
+
+// ── Widget selects ──
+for (var i = 0; i < 4; i++) {
+  (function(idx) {
+    var sel = document.getElementById('slot'+idx);
+    WIDGET_OPTS.forEach(function(o) {
+      var opt = document.createElement('option');
+      opt.value = o.v; opt.textContent = o.l;
+      if (o.v === cfg.slots[idx]) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', function() {
+      cfg.slots[idx] = parseInt(sel.value);
+      updatePreview();
+    });
+  })(i);
+}
+
+// ── Save ──
+document.getElementById('saveBtn').addEventListener('click', function() {
+  var settings = {
+    KEY_BG_TOP:    hexToArgb(cfg.bgT),
+    KEY_FG_TOP:    hexToArgb(cfg.fgT),
+    KEY_BG_BOT:    hexToArgb(cfg.bgB),
+    KEY_FG_BOT:    hexToArgb(cfg.fgB),
+    KEY_ACCENT:    hexToArgb(cfg.acc),
+    KEY_DIVIDER:   hexToArgb(cfg.div),
+    KEY_FONT:      cfg.font,
+    KEY_SLOT0:     cfg.slots[0],
+    KEY_SLOT1:     cfg.slots[1],
+    KEY_SLOT2:     cfg.slots[2],
+    KEY_SLOT3:     cfg.slots[3],
+    KEY_TZ_OFFSET: parseInt(document.getElementById('tzOffset').value),
+  };
+  var location = 'pebblejs://close#' + encodeURIComponent(JSON.stringify(settings));
+  document.location = location;
+});
+
+updatePreview();
+</script>
+</body>
+</html>
